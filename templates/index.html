@@ -9,6 +9,23 @@
     
     <h1>Welcome to World Hotels</h1>
 
-    <p>Find and book your perfect hotel.</p>
+    <h2>Available Hotels</h2>
+
+    {% for hotel in hotels %}
+
+        <h3>{{ hotel.hotel_name }}</h3>
+
+        <p>City: {{ hotel.city }}</p>
+
+        <p>Capacity: {{ hotel.capacity }}</p>
+
+        <p>Peak Price: {{ hotel.peak_price }}</p>
+
+        <p>Off-Peak Price: {{ hotel.offpeak_price }}</p>
+
+        <hr>
+
+    {% endfor %}
+
 </body>
 </html>
