@@ -4,14 +4,93 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>World Hotels</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
 </head>
 <body>
+
+    <!--Navigation-->
+    <header>
+        <nav class="navbar">
+            <h2>World Hotels</h2>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#search">Search Hotels</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <!--Homepage Banner-->
+    <section class="hero">
+        <h1>Find Your Perfect Stay</h1>
+        <p>Explore destinations and discover comfortable hotels.</p>
+    </section>
+
+
+    <!--Hotel Serach-->
+    <section class="search-section" id="search">
+
+        <h2>Search Hotels</h2>
+
+        <form action="/" method="GET">
+
+            <label>Destination</label>
+            <select name="city" required>
+                <option value="">Select City</option>
+                {% for hotel in hotels %}
+                <option value="{{ hotel.city }}">
+                    {{ hotel.city }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Check-in Date</label>
+            <input type="date" name="check_in" required>
+
+            <label>Check-out Date</label>
+            <input type="date" name="check_out" required>
+
+            <label>Number of Rooms</label>
+            <input type="number" name="rooms" min="1" value="1" required>
+
+            <label>Room type</label>
+            <select name="room_type">
+                <option>Standard</option>
+                <option>Double</option>
+                <option>Family</option>
+            </select>
+
+            <label>Number of Guests</label>
+            <input type="number" name="guests" min="1" max="4" value="1" required>
+
+            <label>Currency</label>
+            <select name="currency">
+                <option>GBP</option>
+                <option>USD</option>
+                <option>EUR</option>
+                <option>NPR</option>
+            </select>
+
+            <button type="submit">Search Hotels</button>
+
+
+        </form>
+    </section>
     
-    <h1>Welcome to World Hotels</h1>
+    <!--Destinations-->
+    <section class="destinations" id="destinations">
 
-    <h2>Available Hotels</h2>
+        <h2>Our Destinations</h2>
 
-    {% for hotel in hotels %}
+        <div class="hotel-container">
+
+        {% for hotel in hotels %}
+
+        <div class="hotel-card">
 
         <h3>{{ hotel.hotel_name }}</h3>
 
@@ -23,9 +102,19 @@
 
         <p>Off-Peak Price: {{ hotel.offpeak_price }}</p>
 
-        <hr>
+        </div>
 
-    {% endfor %}
+        {% endfor %}
+
+    </div>
+
+    </section>
+
+    <!--Footer-->
+
+    <footer>
+        <p>&copy; 2026 World Hotels. All Rights Reserved.</p>
+    </footer>
 
 </body>
 </html>

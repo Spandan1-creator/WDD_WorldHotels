@@ -1,0 +1,153 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serrif;
+    background-color: #f5f6fa;
+    color: #333;
+}
+
+/* Navigation */
+.navbar{
+    background-color: #17324d;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links a{
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Homepage banner */
+.hero{
+    background-color: #294d69;
+    color-scheme: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1{
+    font-size: 38 px;
+    margin-bottom: 15px;
+}
+
+/* Search section */
+.search-section{
+    background-color: white;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.search-section h2,
+.destinations h2 {
+    margin-bottom:20px ;
+}
+
+form{
+    display: grid;
+    grid-template-columns: repeat(2, 1 fr);
+    gap: 12 px;
+}
+
+label{
+    font-weight: bold;
+}
+
+input,select{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button{
+    background-color: #17324d;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #294d69;
+}
+
+/* Destinations */
+.destinations{
+    padding: 30px 8%;
+}
+
+.hotel-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.hotel-card{
+    background-color: white;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.hotel-card h3{
+    color: #17324d;
+    margin-bottom: 12px;
+}
+
+.hotel-card p{
+    margin-bottom: 8px;
+}
+
+/* Footer */
+
+footer{
+    background-color: #17324d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+@media (max-width: 767px){
+
+    .navbar{
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links a{
+        margin: 5px;
+    }
+
+    .hotel-container{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 500px){
+
+    form{
+       grid-template-columns: 1fr;
+    }
+
+    .hotel-container{
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1{
+        font-size: 28px;
+    }
+}
