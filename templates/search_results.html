@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - World Hotels</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2>World Hotels</h2>
+            <a href="/">Back to Home</a>
+        </nav>
+    </header>
+
+    <section class="destinations">
+
+        <h1>Hotel Serach Results</h1>
+
+        {% if hotels %}
+
+            <div class="hotel-container">
+
+                {% for hotel in hotels %}
+
+                <div class="hotel-card">
+
+                    <h3>{{ hotel.hotel_name }}</h3>
+
+                    <p>City: {{ hotel.city }}</p>
+
+                    <p>Room Type: {{ hotel.room_type }}</p>
+
+                    <p>Number of Rooms: {{ hotel.rooms }}</p>
+
+                    <p>Stay: {{ hotel.stay_days }} nights</p>
+
+                    <p>Discount: {{ hotel.discount }}%</p>
+
+                    <h3>
+                        Total price:
+                        {{ hotel.currency }}
+                        {{ hotel.total_price }}
+                    </h3>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>No hotels found for your search.</p>
+
+            {% endif %}
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 World Hotels</p>
+    </footer>
+    
+</body>
+</html>
