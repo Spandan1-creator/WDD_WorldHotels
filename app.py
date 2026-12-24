@@ -54,7 +54,20 @@ def search():
 
     today = date.today()
     stay_days = (check_out - check_in).days
+
+    if check_in < today:
+        return "Check-in date cannot be in the past."
+    
+    if check_out < check_in:
+        return "Check-in date muct be after check-in."
+
+    if stay_days > 30:
+        return "Maximum stay is 30 days. "
+    
     advance_days = (check_out - today).days
+
+    if advance_days > 90:
+        return "Bookings can only be made 90 days in advance."
 
 
     # Room type rules
@@ -116,28 +129,37 @@ def search():
 
         exchange_rate = float(rate["exchange_rate"])
 
-    cursor.close()
-    connection.close()
-
     results = []
 
     for hotel in hotels:
 
         # Check available room allocation by type
-        percentages = {
-            "Standard": 0.30,
-            "Double": 0.50,
-            "Family": 0.20,
-        }
-
-        available_rooms = int(
-            hotel["capacity"]* percentages[room_type]
+        cursor.execute(
+            """
+            SELECT COUNT(*) AS available_count
+            FROM rooms r
+            JOIN room_types rt
+            ON r.room_type_id = rt.room_type_id
+            WHERE r.hotel_id = %s
+            AND rt.type_name = %s
+            AND r.status = 'available'
+            AND r.room_id NOT IN (
+                SELECT room_id
+                FROM bookings
+                WHERE booking_status != 'cancelled'
+                AND check_in < %s
+                AND check_out > %s
+            )
+            """,
+            (hotel["hotel_id"], room_type, check_out, check_in)
         )
 
-        if rooms > available_rooms:
+        available = cursor.fetchone()["available_count"]
+
+        if rooms > available:
             continue
 
-         # Peak or off-peak price
+        # Peak or off-peak price
         if check_in.month in [4, 5, 6, 7, 8, 11, 12]:
             base_price = float(hotel["peak_price"])
         else:
