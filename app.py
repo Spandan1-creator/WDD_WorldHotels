@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, session, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from db import get_connection
 from datetime import date
-
+import uuid
 
 # Flask Application
 app=Flask(__name__)
@@ -26,6 +26,7 @@ def home():
     connection.close()
 
     return render_template("index.html", hotels=hotels, currencies = currencies)
+
 
 # Hotel Search
 @app.route("/search")
@@ -218,6 +219,111 @@ def search():
         room_type=room_type,
         currency=currency
     )
+
+#Booking
+@app.route("/book", methods=["POST"])
+def book():
+
+    # Check whether user is logged in
+    if "user_id" not in session:
+        return redirect("/login")
+
+    hotel_id = request.form.get("hotel_id")
+    check_in = request.form.get("check_in")
+    check_out = request.form.get("check_out")
+    rooms = request.form.get("rooms")
+    room_type = request.form.get("room_type")
+    guests = request.form.get("guests")
+    currency = request.form.get("currency", "GBP")
+    total_price = float(request.form.get("total_price"))
+
+    # Connect to the database
+    connection = get_connection()
+    cursor = connection.cursor(dictionary=True)
+
+    # Get room type ID
+    cursor.execute(
+        "SELECT room_type_id FROM room_types WHERE type_name = %s",
+        (room_type,)
+    )
+    room_type_data = cursor.fetchone()
+
+    if room_type_data is None:
+        cursor.close()
+        connection.close()
+        return "Invalid room type."
+
+    room_type_id = room_type_data["room_type_id"]
+
+    # Currency ID
+    cursor.execute(
+        "SELECT currency_id FROM currencies WHERE currency_code = %s",(currency,)
+    )
+    currency_data = cursor.fetchone()
+
+    if currency_data is None:
+        cursor.close()
+        connection.close()
+        return "Invalid currency."
+
+    currency_id = currency_data["currency_id"]
+
+    # Find availability of rooms
+    cursor.execute(
+        """SELECT room_id FROM rooms
+           WHERE hotel_id = %s
+           AND room_type_id = %s
+           AND status = 'available'
+           LIMIT %s""",
+        (hotel_id, room_type_id, rooms)
+    )
+
+    available_rooms = cursor.fetchall()
+
+    if len(available_rooms) < rooms:
+        cursor.close()
+        connection.close()
+        return "Not enough available rooms."
+
+    # Calculate price for each room
+    price_per_room = total_price / rooms
+
+    # Create one booking for each room
+    for room in available_rooms:
+
+        booking_code = "WH" + uuid.uuid4().hex[:10].upper()
+
+        cursor.execute(
+            """INSERT INTO bookings
+            (booking_code, user_id, room_id, currency_id,
+             check_in, check_out, guests, total_price, booking_status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+
+            (
+                booking_code,
+                session["user_id"],
+                room["room_id"],
+                currency_id,
+                check_in,
+                check_out,
+                guests,
+                price_per_room,
+                "pending"
+            )
+        )
+
+        # Update room status
+        cursor.execute(
+            "UPDATE rooms SET status = 'booked' WHERE room_id = %s",
+            (room["room_id"],)
+        )
+ 
+    connection.commit()
+
+    cursor.close()
+    connection.close()
+
+    return "Booking created successfully."
 
 #User Registration
 @app.route("/register", methods = ["GET", "POST"])
