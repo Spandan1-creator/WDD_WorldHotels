@@ -197,6 +197,7 @@ def search():
         converted_price = total_price * exchange_rate
 
         results.append({
+            "hotel_id": hotel["hotel_id"],
             "hotel_name": hotel["hotel_name"],
             "city": hotel["city"],
             "room_type": room_type,
