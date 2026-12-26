@@ -210,7 +210,13 @@ def search():
 
     return render_template(
         "search_results.html",
-        hotels=results
+        hotels=results,
+        check_in=check_in,
+        check_out=check_out,
+        rooms=rooms,
+        guests=guests,
+        room_type=room_type,
+        currency=currency
     )
 
 #User Registration

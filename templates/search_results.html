@@ -50,18 +50,24 @@
 
                     <form action="/book" method="post">
 
-                        <input type="hidden" name="hotel_name" value="{{ hotel.hotel_name}}">
+                        <input type="hidden" name="hotel_id" value="{{ hotel.hotel_id}}">
 
                         <input type="hidden" name="room_type" value="{{ hotel.room_type}}">
 
-                        <input type="hidden" name="rooms" value="{{ hotel.rooms}}">
+                        <input type="hidden" name="check_in" value="{{ check_in }}">
 
-                        <input type="hidden" name="guests" value="{{ request.args.get('check_out') }}">
+                        <input type="hidden" name="check_out" value="{{ check_out }}">
 
-                        <input type="hidden" name="currency" value="{{ hotel.currency}}">
+                        <input type="hidden" name="rooms" value="{{ rooms }}">
+
+                        <input type="hidden" name="guests" value="{{ guests }}">
+
+                        <input type="hidden" name="room_type" value="{{ room_type }}">
+
+                        <input type="hidden" name="currency" value="{{ currency }}">
 
                         <button type="submit">Book Now</button>
-                        
+
                     </form>
 
                 </div>
