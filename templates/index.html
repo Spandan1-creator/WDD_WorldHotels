@@ -17,8 +17,15 @@
 
             <div class="nav-links">
                 <a href="/">Home</a>
-                <a href="#destinations">Destinations</a>
-                <a href="#search">Search Hotels</a>
+                <a href="/destinations">Destinations</a>
+                <a href="/search">Search Hotels</a>
+
+                {% if session.get('user_id') %}
+                    <a href="/logout">Logout</a>
+                {% else %}
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                {% endif %}
             </div>
         </nav>
     </header>
