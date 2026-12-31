@@ -231,11 +231,11 @@ def book():
     hotel_id = request.form.get("hotel_id")
     check_in = request.form.get("check_in")
     check_out = request.form.get("check_out")
-    rooms = request.form.get("rooms")
-    rooms = int(rooms)
-    guests = int(guests)
+
+    rooms = int(request.form.get("rooms"))
     room_type = request.form.get("room_type")
-    guests = request.form.get("guests")
+    guests = int(request.form.get("guests"))
+    
     currency = request.form.get("currency", "GBP")
     total_price = float(request.form.get("total_price"))
 
